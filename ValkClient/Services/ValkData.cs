@@ -21,7 +21,7 @@ namespace ValkClient.Services
             string[] sheets =
             [
             "https://sheets.googleapis.com/v4/spreadsheets/1RY3WbHMMKznrKheDQYYrbnCIfk9ukOigpAR84cuUHIk/values/ROSTER?key=AIzaSyDbgaqwB_8Yt5FQdZdYg7_iLv2__1mmRtc",
-            "https://sheets.googleapis.com/v4/spreadsheets/1RY3WbHMMKznrKheDQYYrbnCIfk9ukOigpAR84cuUHIk/values/GRIMORIO?key=AIzaSyDbgaqwB_8Yt5FQdZdYg7_iLv2__1mmRtc",
+            "https://sheets.googleapis.com/v4/spreadsheets/1RY3WbHMMKznrKheDQYYrbnCIfk9ukOigpAR84cuUHIk/values/Glosario%20de%20Habilidades?key=AIzaSyDbgaqwB_8Yt5FQdZdYg7_iLv2__1mmRtc",
             "https://sheets.googleapis.com/v4/spreadsheets/1RY3WbHMMKznrKheDQYYrbnCIfk9ukOigpAR84cuUHIk/values/Misiones?key=AIzaSyDbgaqwB_8Yt5FQdZdYg7_iLv2__1mmRtc"
             ];
 
@@ -144,6 +144,7 @@ namespace ValkClient.Services
                 luaStringBuilder.AppendLine($"           Gastados={LuaNum(pj.Valkens[0])},");
                 luaStringBuilder.AppendLine($"           Total={LuaNum(pj.Valkens[1])},");
                 luaStringBuilder.AppendLine("        },");
+                luaStringBuilder.AppendLine($"        Inventario=\"{LuaStr(pj.Inventario)}\",");
                 luaStringBuilder.AppendLine("        HabilidadesCombatientes={");
                 luaStringBuilder.AppendLine("            EspCasaNob={");
                 luaStringBuilder.AppendLine($"                              \"{LuaStr(pj.HabilidadesCombatientes.EspCasaNobiliaria)}\",");
@@ -154,24 +155,12 @@ namespace ValkClient.Services
                 luaStringBuilder.AppendLine($"                              \"{LuaStr(pj.HabilidadesCombatientes.Linaje[2])}\",");
                 luaStringBuilder.AppendLine("            },");
                 luaStringBuilder.AppendLine("            ArteDeGuerra={");
-                luaStringBuilder.AppendLine($"                              \"{LuaStr(pj.HabilidadesCombatientes.ArteDeGuerra[0])}\",");
-                luaStringBuilder.AppendLine($"                              \"{LuaStr(pj.HabilidadesCombatientes.ArteDeGuerra[1])}\",");
-                luaStringBuilder.AppendLine($"                              \"{LuaStr(pj.HabilidadesCombatientes.ArteDeGuerra[2])}\",");
-                luaStringBuilder.AppendLine($"                              \"{LuaStr(pj.HabilidadesCombatientes.ArteDeGuerra[3])}\",");
-                luaStringBuilder.AppendLine($"                              \"{LuaStr(pj.HabilidadesCombatientes.ArteDeGuerra[4])}\",");
-                luaStringBuilder.AppendLine($"                              \"{LuaStr(pj.HabilidadesCombatientes.ArteDeGuerra[5])}\",");
-                luaStringBuilder.AppendLine($"                              \"{LuaStr(pj.HabilidadesCombatientes.ArteDeGuerra[6])}\",");
+                foreach (var habilidad in pj.HabilidadesCombatientes.ArteDeGuerra)
+                    luaStringBuilder.AppendLine($"                              \"{LuaStr(habilidad)}\",");
                 luaStringBuilder.AppendLine("            },");
                 luaStringBuilder.AppendLine("            LeccionesClase={");
-                luaStringBuilder.AppendLine($"                              \"{LuaStr(pj.HabilidadesCombatientes.LeccionesClase[0])}\",");
-                luaStringBuilder.AppendLine($"                              \"{LuaStr(pj.HabilidadesCombatientes.LeccionesClase[1])}\",");
-                luaStringBuilder.AppendLine($"                              \"{LuaStr(pj.HabilidadesCombatientes.LeccionesClase[2])}\",");
-                luaStringBuilder.AppendLine($"                              \"{LuaStr(pj.HabilidadesCombatientes.LeccionesClase[3])}\",");
-                luaStringBuilder.AppendLine($"                              \"{LuaStr(pj.HabilidadesCombatientes.LeccionesClase[4])}\",");
-                luaStringBuilder.AppendLine($"                              \"{LuaStr(pj.HabilidadesCombatientes.LeccionesClase[5])}\",");
-                luaStringBuilder.AppendLine($"                              \"{LuaStr(pj.HabilidadesCombatientes.LeccionesClase[6])}\",");
-                luaStringBuilder.AppendLine($"                              \"{LuaStr(pj.HabilidadesCombatientes.LeccionesClase[7])}\",");
-                luaStringBuilder.AppendLine($"                              \"{LuaStr(pj.HabilidadesCombatientes.LeccionesClase[8])}\",");
+                foreach (var habilidad in pj.HabilidadesCombatientes.LeccionesClase)
+                    luaStringBuilder.AppendLine($"                              \"{LuaStr(habilidad)}\",");
                 luaStringBuilder.AppendLine("            },");
                 luaStringBuilder.AppendLine("        },");
                 luaStringBuilder.AppendLine("        HabilidadesNOCombatientes={");
@@ -186,13 +175,26 @@ namespace ValkClient.Services
                 luaStringBuilder.AppendLine($"            Fuerza={LuaNum(pj.HabilidadesNOCombatientes.Fuerza[1])},");
                 luaStringBuilder.AppendLine("        },");
                 luaStringBuilder.AppendLine("        TitulosNobiliarios={");
-                luaStringBuilder.AppendLine($"                      \"{LuaStr(pj.TitulosNobiliarios.Lord)}\",");
-                luaStringBuilder.AppendLine($"                      \"{LuaStr(pj.TitulosNobiliarios.Baron)}\",");
-                luaStringBuilder.AppendLine($"                      \"{LuaStr(pj.TitulosNobiliarios.Vizconde)}\",");
-                luaStringBuilder.AppendLine($"                      \"{LuaStr(pj.TitulosNobiliarios.Conde)}\",");
-                luaStringBuilder.AppendLine($"                      \"{LuaStr(pj.TitulosNobiliarios.Marques)}\",");
-                luaStringBuilder.AppendLine($"                      \"{LuaStr(pj.TitulosNobiliarios.Duque)}\",");
-                luaStringBuilder.AppendLine("        }");
+                luaStringBuilder.AppendLine($"              \"{LuaStr(pj.TitulosNobiliarios.Lord)}\",");
+                luaStringBuilder.AppendLine($"              \"{LuaStr(pj.TitulosNobiliarios.Baron)}\",");
+                luaStringBuilder.AppendLine($"              \"{LuaStr(pj.TitulosNobiliarios.Vizconde)}\",");
+                luaStringBuilder.AppendLine($"              \"{LuaStr(pj.TitulosNobiliarios.Conde)}\",");
+                luaStringBuilder.AppendLine($"              \"{LuaStr(pj.TitulosNobiliarios.Marques)}\",");
+                luaStringBuilder.AppendLine($"              \"{LuaStr(pj.TitulosNobiliarios.Duque)}\",");
+                luaStringBuilder.AppendLine("        },");
+                luaStringBuilder.AppendLine("        Recursos={");
+                luaStringBuilder.AppendLine($"              Madera={LuaNum(pj.Recursos.Madera)},");
+                luaStringBuilder.AppendLine($"              Minerales={LuaNum(pj.Recursos.Minerales)},");
+                luaStringBuilder.AppendLine($"              Telas={LuaNum(pj.Recursos.Telas)},");
+                luaStringBuilder.AppendLine($"              Pieles={LuaNum(pj.Recursos.Pieles)},");
+                luaStringBuilder.AppendLine($"              Gemas={LuaNum(pj.Recursos.Gemas)},");
+                luaStringBuilder.AppendLine($"              Chatarra={LuaNum(pj.Recursos.Chatarra)},");
+                luaStringBuilder.AppendLine($"              Solventes={LuaNum(pj.Recursos.Solventes)},");
+                luaStringBuilder.AppendLine($"              Plantas={LuaNum(pj.Recursos.Plantas)},");
+                luaStringBuilder.AppendLine($"              Alimentos={LuaNum(pj.Recursos.Alimentos)},");
+                luaStringBuilder.AppendLine($"              Bebidas={LuaNum(pj.Recursos.Bebidas)},");
+                luaStringBuilder.AppendLine("        },");
+                luaStringBuilder.AppendLine($"        Mantenimiento={LuaNum(pj.Mantenimiento)},");
                 luaStringBuilder.AppendLine("    },");
             }
 

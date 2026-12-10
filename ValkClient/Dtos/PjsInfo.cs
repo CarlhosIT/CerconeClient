@@ -10,9 +10,12 @@
         public string? Def { get; set; }
         public string? Ataque { get; set; }
         public string[] Valkens { get; set; } = [];
+        public string? Inventario { get; set; }
         public HabilidadesCombatientes HabilidadesCombatientes { get; set; } = new();
         public HabilidadesNOCombatientes HabilidadesNOCombatientes { get; set; } = new();
         public TitulosNobiliarios TitulosNobiliarios { get; set; } = new();
+        public Recursos Recursos { get; set; } = new();
+        public string? Mantenimiento { get; set; }
 
     }
 
@@ -60,5 +63,19 @@
         public string? Conde { get; set; }
         public string? Marques { get; set; }
         public string? Duque { get; set; }
+    }
+
+    public class Recursos
+    {
+        public string? Madera { get; set; }
+        public string? Minerales { get; set; }
+        public string? Telas { get; set; }
+        public string? Pieles { get; set; }
+        public string? Gemas { get; set; }
+        public string? Chatarra { get; set; }
+        public string? Solventes { get; set; }
+        public string? Plantas { get; set; }
+        public string? Alimentos { get; set; }
+        public string? Bebidas { get; set; }
     }
 }
